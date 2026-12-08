@@ -112,6 +112,23 @@ RAVI: 8 wishes -> 8 joined a group
     - Kondapur Kitchen World: 2 wishes (Gas Stove, Water Purifier)
 ```
 
+### See the whole flow as a picture
+
+```bash
+python make_picture.py   # reads wishes.rl and writes picture.html
+```
+
+Open `picture.html` in a browser and step through it with the buttons or the arrow keys:
+
+0. **The spreadsheet way:** how many linked sheets one match needs
+1. **One buyer:** Ravi and his 8 wishes
+2. **Everyone:** all 828 wishes
+3. **Groups:** wishes sorted by product, with Ravi's group pulled into a ring in each
+4. **Dealers:** 45 shops with their branches and stock
+5. **Match:** each of Ravi's groups linked to the shop and product that fits, plus one-stop shops
+
+Hover over a dot or a shop for details. Everything on the page comes from `wishes.rl` and the same matching code.
+
 ### Explore the graph yourself
 
 ```python
@@ -153,6 +170,9 @@ Last full run: 807 of 828 wishes grouped (78 exact, 250 next-door areas, 448 who
 | `matcher.py` | The matching agent |
 | `wishes.rl` | The Relate graph (persistent store) |
 | `matcher_output.txt` | Output of the last `--all` run |
+| `make_picture.py` | Reads the graph and builds `picture.html` |
+| `picture_template.html` | The page layout `make_picture.py` fills in |
+| `picture.html` | The step-by-step picture (open in a browser) |
 
 ## Background and tools used
 

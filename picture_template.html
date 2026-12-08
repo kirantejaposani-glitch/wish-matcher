@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wish Matcher: from wishes to deals</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #f5f5f4;
+  --border: #e2e2df;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --link: #8a8a86;
+  --focus: #191919;
+  --series-1: #257de0;   /* electronics */
+  --series-2: #f47230;   /* home & kitchen */
+  --series-3: #00b894;   /* vehicles */
+  --sheet: #1d6f42;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --surface-2: #232322; --border: #3a3a38;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --link: #77776f; --focus: #efefef;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --sheet: #3f9c68;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); min-height: 100%;
+  display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 16px; padding: 14px 24px 10px; flex-wrap: wrap; }
+header h1 { font-size: 20px; margin: 0 12px 0 0; font-weight: 650; letter-spacing: -0.01em; }
+header h1 span { color: var(--text-secondary); font-weight: 450; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.steps button { font: inherit; font-size: 13.5px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.steps button.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.legend { margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: var(--text-secondary); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.stage { position: relative; flex: 1; min-height: 560px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.caption { padding: 12px 24px 18px; border-top: 1px solid var(--border); display: flex; gap: 18px; align-items: baseline; }
+.caption .n { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+.caption h2 { margin: 0; font-size: 22px; font-weight: 650; white-space: nowrap; }
+.caption p { margin: 0; font-size: 16px; color: var(--text-secondary); line-height: 1.4; }
+.caption p b { color: var(--text-primary); font-weight: 600; }
+.fade { transition: opacity .7s ease; }
+.move { transition: transform .9s cubic-bezier(.4,.1,.2,1), opacity .7s ease; }
+text { fill: var(--text-primary); }
+.sec { fill: var(--text-secondary); }
+.card rect.bg { fill: var(--surface-1); stroke: var(--border); }
+.dot { stroke: var(--surface-1); stroke-width: 1; }
+.dot.ring { stroke: var(--focus); stroke-width: 2.5; }
+.link { stroke: var(--link); fill: none; }
+.link.strong { stroke: var(--text-primary); stroke-width: 2; }
+.link.dash { stroke: var(--text-secondary); stroke-dasharray: 4 4; stroke-width: 1.5; }
+/* step 0 */
+.excel { position: absolute; inset: 0; padding: 16px 28px; display: grid; grid-template-columns: 1.25fr 1fr;
+  gap: 28px; align-content: start; }
+.excel h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+.sheets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.sheet { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface-1); }
+.sheet .tab { background: var(--sheet); color: #fff; font-size: 12.5px; font-weight: 600; padding: 6px 8px; }
+.sheet .rows { padding: 8px; font-size: 22px; font-weight: 650; }
+.sheet .rows small { display: block; font-size: 11.5px; color: var(--text-secondary); font-weight: 450; }
+.sheet .grid { height: 26px; margin: 0 8px 8px; background:
+  repeating-linear-gradient(0deg, var(--border) 0 1px, transparent 1px 8px),
+  repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 24px); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; }
+.chain span { font-size: 13px; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); }
+.chain em { font-style: normal; color: var(--text-secondary); }
+.repeat { margin-top: 14px; font-size: 15px; line-height: 1.5; }
+.repeat b { font-weight: 650; }
+pre { margin: 0; padding: 14px 16px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 13px; line-height: 1.5; overflow: auto; }
+.versus { font-size: 15px; line-height: 1.5; margin-top: 12px; }
+#tip { position: absolute; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  font-size: 12.5px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .12s; max-width: 280px; z-index: 5; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>Wish Matcher <span>· from wishes to group deals, on a Relate graph</span></h1>
+    <div class="steps" id="steps"></div>
+    <div class="legend">
+      <span><i style="background:var(--series-1)"></i>Electronics</span>
+      <span><i style="background:var(--series-2)"></i>Home &amp; kitchen</span>
+      <span><i style="background:var(--series-3)"></i>Vehicles</span>
+    </div>
+  </header>
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="Step-by-step picture of how wishes are grouped and matched to dealers"></svg>
+    <div class="excel fade" id="excel"></div>
+    <div id="tip"></div>
+  </div>
+  <div class="caption"><span class="n" id="capn"></span><h2 id="capt"></h2><p id="capp"></p></div>
+</div>
+<script>
+const D = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const TYPE_COLOR = { electronics: "var(--series-1)", home: "var(--series-2)", vehicles: "var(--series-3)" };
+const TYPE_NAME = { electronics: "Electronics", home: "Home & kitchen", vehicles: "Vehicles" };
+const fmt = n => n.toLocaleString("en-IN");
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  (parent || svg).appendChild(e);
+  return e;
+}
+function place(e, x, y, s) { e.style.transform = `translate(${x}px, ${y}px)` + (s ? ` scale(${s})` : ""); }
+function show(e, on) { e.style.opacity = on ? 1 : 0; e.style.pointerEvents = on ? "" : "none"; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------------------------------------------------------------- tooltip
+const tip = document.getElementById("tip");
+function hover(e, html) {
+  e.addEventListener("mousemove", ev => {
+    const r = document.getElementById("stage").getBoundingClientRect();
+    tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = (ev.clientX - r.left + 14) + "px"; tip.style.top = (ev.clientY - r.top + 12) + "px";
+  });
+  e.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+
+// ---------------------------------------------------------------- data prep
+const ravi = D.ravi;
+const raviByCat = Object.fromEntries(ravi.map(r => [r.cat, r]));
+const memberOf = {};                      // wish id -> Ravi's wish it is grouped with
+ravi.forEach(r => r.members.forEach(m => { memberOf[m.id] = r.id; }));
+const cats = D.categories;
+const byCat = Object.fromEntries(cats.map(c => [c, []]));
+D.wishes.forEach(w => byCat[w.cat].push(w));
+cats.forEach(c => byCat[c].sort((a, b) => (b.ravi - a.ravi) || ((memberOf[b.id] ? 1 : 0) - (memberOf[a.id] ? 1 : 0))));
+
+// ---------------------------------------------------------------- layout: positions per step
+const W = 1280, H = 640, CX = 640, CY = 315;
+const cardPos = ravi.map((r, i) => {
+  const a = -Math.PI / 2 + i * 2 * Math.PI / ravi.length;
+  return { x: CX + 440 * Math.cos(a), y: CY + 235 * Math.sin(a) };
+});
+const rand = rng(11);
+const scatter = {};
+D.wishes.forEach(w => { scatter[w.id] = { x: 40 + rand() * (W - 80), y: 30 + rand() * (H - 60) }; });
+const clusterCenter = {};
+cats.forEach((c, i) => { clusterCenter[c] = { x: 92 + 182 * (i % 7), y: i < 7 ? 165 : 465 }; });
+const inCluster = {};
+cats.forEach(c => {
+  const o = clusterCenter[c], r0 = raviByCat[c];
+  const team = r0 ? r0.members.filter(m => m.id !== r0.id).map(m => m.id) : [];
+  const rest = byCat[c].filter(w => !(r0 && (w.id === r0.id || team.includes(w.id))));
+  if (r0) inCluster[r0.id] = { x: o.x, y: o.y };                       // Ravi's wish in the middle
+  team.forEach((id, i) => {                                              // his group in a ring around it
+    const a = -Math.PI / 2 + i * 2 * Math.PI / team.length;
+    inCluster[id] = { x: o.x + 19 * Math.cos(a), y: o.y + 19 * Math.sin(a) };
+  });
+  const k0 = r0 ? 22 : 0;                                                // everyone else spirals outside
+  rest.forEach((w, k) => {
+    const r = 5.4 * Math.sqrt(k + k0), a = (k + k0) * 2.39996;
+    inCluster[w.id] = { x: o.x + r * Math.cos(a), y: o.y + r * Math.sin(a) };
+  });
+});
+const shrink = p => ({ x: 14 + p.x * 0.48, y: 145 + p.y * 0.52 });
+
+const dealerCols = ["electronics", "home", "vehicles"];
+const dealerPos = {};
+dealerCols.forEach((t, ci) => {
+  D.dealers.filter(d => d.type === t).forEach((d, k) => { dealerPos[d.name] = { x: 668 + ci * 205, y: 80 + k * 26.5 }; });
+});
+const groupCardY = i => 52 + i * 72;
+
+// ---------------------------------------------------------------- build: step 1 (Ravi + cards)
+const gLinks1 = el("g", { class: "fade" });
+const gCards = el("g", { class: "fade" });
+cardPos.forEach(p => el("line", { x1: CX, y1: CY, x2: p.x, y2: p.y, class: "link", "stroke-width": 1.5 }, gLinks1));
+const raviNode = el("g", { class: "fade" });
+el("circle", { cx: CX, cy: CY, r: 34, fill: "var(--text-primary)" }, raviNode);
+el("text", { x: CX, y: CY + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 650, style: "fill:var(--surface-1)" }, raviNode, "Ravi");
+el("rect", { x: CX - 78, y: CY + 42, width: 156, height: 20, rx: 4, fill: "var(--surface-1)" }, raviNode);
+el("text", { x: CX, y: CY + 56, "text-anchor": "middle", "font-size": 13, class: "sec" }, raviNode, "Kondapur, Hyderabad");
+ravi.forEach((r, i) => {
+  const p = cardPos[i], g = el("g", { class: "card", transform: `translate(${p.x - 105},${p.y - 31})` }, gCards);
+  el("rect", { class: "bg", width: 210, height: 62, rx: 8 }, g);
+  el("rect", { width: 5, height: 62, rx: 2, fill: TYPE_COLOR[r.type] }, g);
+  el("text", { x: 16, y: 22, "font-size": 15, "font-weight": 650 }, g, r.cat);
+  el("text", { x: 16, y: 39, "font-size": 12.5, class: "sec" }, g, r.budget.replaceAll("Rs ", "₹"));
+  el("text", { x: 16, y: 54, "font-size": 12, class: "sec" }, g, r.brands.join(" / "));
+});
+
+// ---------------------------------------------------------------- build: steps 2-4 (wish dots, clusters)
+const gGroupLinks = el("g", { class: "fade" });
+const gDots = el("g");
+const dots = {};
+D.wishes.forEach(w => {
+  const c = el("circle", { r: w.ravi ? 6.5 : 3.6, fill: TYPE_COLOR[w.type], class: "dot move" + (w.ravi ? " ring" : "") }, gDots);
+  hover(c, `${w.id} · ${w.cat}` + (w.ravi ? " · <b>Ravi</b>" : memberOf[w.id] ? " · in Ravi's group" : ""));
+  dots[w.id] = c;
+});
+const gClusterLabels = el("g");
+const clusterLabel = {};
+cats.forEach(c => {
+  const g = el("g", { class: "move" }, gClusterLabels);
+  el("text", { x: 0, y: -84, "text-anchor": "middle", "font-size": 14.5, "font-weight": 650 }, g, c);
+  el("text", { x: 0, y: -68, "text-anchor": "middle", "font-size": 12, class: "sec" }, g, `${byCat[c].length} wishes`);
+  const r = raviByCat[c];
+  const detail = el("g", { class: "fade" }, g);
+  if (r) {
+    el("text", { x: 0, y: 80, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600 }, detail, `Ravi's group: ${r.size} buyers`);
+    el("text", { x: 0, y: 95, "text-anchor": "middle", "font-size": 12, class: "sec" }, detail, r.price.replaceAll("Rs ", "₹"));
+  }
+  clusterLabel[c] = g;
+  clusterLabel[c].detail = detail;
+});
+
+// ---------------------------------------------------------------- build: steps 4-5 (dealers)
+const gDealerHeads = el("g", { class: "fade" });
+dealerCols.forEach((t, ci) => {
+  const n = D.dealers.filter(d => d.type === t).length;
+  el("text", { x: 668 + ci * 205, y: 52, "font-size": 14, "font-weight": 650 }, gDealerHeads, `${TYPE_NAME[t]} shops (${n})`);
+});
+
+// which shops matter for Ravi: the best pick for each group, plus one-stop shops
+const dealerUse = {};
+ravi.forEach(r => r.dealers.forEach(d => { dealerUse[d] = (dealerUse[d] || []).concat(r.cat); }));
+const oneStopTop = Object.entries(dealerUse).filter(([, c]) => c.length >= 2)
+  .sort((a, b) => b[1].length - a[1].length).slice(0, 2).map(([d]) => d);
+const bestFor = {};
+ravi.forEach(r => { if (r.best) bestFor[r.best.dealer] = (bestFor[r.best.dealer] || []).concat(r.cat); });
+const firstUse = name => ravi.findIndex(r => (r.best && r.best.dealer === name) || (oneStopTop.includes(name) && dealerUse[name].includes(r.cat)));
+const matched = [...new Set(Object.keys(bestFor).concat(oneStopTop))].sort((a, b) => firstUse(a) - firstUse(b));
+const X5 = 770, gap5 = Math.min(84, 560 / Math.max(1, matched.length - 1));
+const pos5 = Object.fromEntries(matched.map((d, i) => [d, { x: X5, y: 62 + i * gap5 }]));
+
+const gMatchLinks = el("g", { class: "fade" });
+const gDealers = el("g", { class: "fade" });
+const dealerEl = {};
+D.dealers.forEach(d => {
+  const g = el("g", { class: "move" }, gDealers);
+  el("rect", { x: 0, y: -10, width: 12, height: 12, rx: 3, fill: TYPE_COLOR[d.type] }, g);
+  el("text", { x: 18, y: 0, "font-size": 12, "font-weight": 550 }, g, d.name);
+  const short = el("g", { class: "fade" }, g);
+  el("text", { x: 18, y: 12.5, "font-size": 10.5, class: "sec" }, short,
+     `${d.branches.length} branch${d.branches.length > 1 ? "es" : ""} · ${d.products} products`);
+  const notes = el("g", { class: "fade" }, g);
+  el("text", { x: 18, y: 14, "font-size": 11, class: "sec" }, notes,
+     `${d.branches.length} branch${d.branches.length > 1 ? "es" : ""} (${d.branches.slice(0, 2).join(", ")}${d.branches.length > 2 ? "…" : ""}) · ${d.products} products`);
+  if (bestFor[d.name]) el("text", { x: 18, y: 31, "font-size": 12, "font-weight": 600 }, notes, `best pick for Ravi's ${bestFor[d.name].join(", ")} group${bestFor[d.name].length > 1 ? "s" : ""}`);
+  if (oneStopTop.includes(d.name)) el("text", { x: 18, y: bestFor[d.name] ? 47 : 31, "font-size": 12, "font-weight": 600 }, notes,
+     `one-stop: meets all needs for ${dealerUse[d.name].length} of his groups (${dealerUse[d.name].join(", ")})`);
+  const hit = el("rect", { x: -4, y: -14, width: 196, height: 32, fill: "transparent" }, g);
+  hover(hit, `<b>${d.name}</b><br>Branches: ${d.branches.join(", ")}<br>Sells: ${d.cats.join(", ")}`);
+  dealerEl[d.name] = g; g.notes = notes; g.short = short;
+});
+
+// ---------------------------------------------------------------- build: step 5 (group cards + links)
+const gGroupCards = el("g", { class: "fade" });
+const gMatchHead = el("g", { class: "fade" });
+el("text", { x: X5, y: 34, "font-size": 14, "font-weight": 650 }, gMatchHead, `Shops matched to Ravi's groups (${matched.length} of ${D.dealers.length})`);
+const curve = (x1, y1, x2, y2) => `M${x1},${y1} C${x1 + 70},${y1} ${x2 - 70},${y2} ${x2},${y2}`;
+ravi.forEach((r, i) => {
+  const y = groupCardY(i), g = el("g", { class: "card", transform: `translate(30,${y})` }, gGroupCards);
+  el("rect", { class: "bg", width: 560, height: 64, rx: 8 }, g);
+  el("rect", { width: 5, height: 64, rx: 2, fill: TYPE_COLOR[r.type] }, g);
+  el("text", { x: 16, y: 21, "font-size": 14.5, "font-weight": 650 }, g, `${r.cat}`);
+  el("text", { x: 150, y: 21, "font-size": 12.5, class: "sec" }, g,
+     r.step ? `group of ${r.size} · ${r.price.replaceAll("Rs ", "₹")} · found at: ${r.step}` : "still waiting for buyers");
+  const best = r.best;
+  el("text", { x: 16, y: 41, "font-size": 13, "font-weight": 550 }, g, best ? `${best.product} at ${best.dealer}` : "no product in stock nearby yet");
+  el("text", { x: 16, y: 57, "font-size": 12.5, class: "sec" }, g,
+     best ? best.note.replaceAll("Rs ", "₹") + (best.gaps.length ? ` · gaps: ${best.gaps.join(", ")}` : " · meets all needs") : "");
+  const y1 = y + 32;
+  if (best) { const d = pos5[best.dealer]; el("path", { class: "link strong", d: curve(590, y1, d.x - 8, d.y - 4) }, gMatchLinks); }
+  oneStopTop.filter(name => dealerUse[name].includes(r.cat) && (!best || best.dealer !== name)).forEach(name => {
+    const d = pos5[name]; el("path", { class: "link dash", d: curve(590, y1, d.x - 8, d.y - 4) }, gMatchLinks);
+  });
+});
+
+// ---------------------------------------------------------------- build: step 0 (spreadsheet way)
+const ex = document.getElementById("excel");
+const sheetHtml = D.sheets.map(([name, n]) =>
+  `<div class="sheet"><div class="tab">${name}</div><div class="rows">${fmt(n)}<small>rows</small></div><div class="grid"></div></div>`).join("");
+const chain = ["Wishes", "Wish-Brands", "Wishes (others)", "Areas", "Next-door areas", "Dealer branches",
+               "Dealer stock + prices", "Products", "Service centres"];
+ex.innerHTML = `
+  <div>
+    <h3>The spreadsheet way: ${D.sheets.length} linked sheets</h3>
+    <div class="sheets">${sheetHtml}</div>
+    <div class="chain"><em>To match ONE wish:</em>${chain.map(c => `<span>${c}</span>`).join("<em>→</em>")}</div>
+    <div class="repeat">…a chain of lookups across <b>${chain.length} sheets</b> for one wish.<br>
+      Then repeat it for <b>all ${fmt(D.wishes.length)} wishes</b>, and again every time a condition is loosened
+      (next-door areas → whole city → wider budget → similar brands).</div>
+  </div>
+  <div>
+    <h3>The Relate way: follow the links</h3>
+<pre>MATCH (w:Wish {id: $id})-[:FOR]->(c)
+      &lt;-[:FOR]-(o:Wish)-[:IN]->(a:Area),
+      (o)-[:ACCEPTS]->(b:Brand)
+WHERE a.name IN $areas
+  AND b.name IN $brands
+  AND o.min &lt;= $max AND o.max >= $min
+RETURN o.id, collect(b.name)</pre>
+    <div class="versus">One query finds the matching wishes. <b>Loosening</b> a condition just means following one more
+      kind of link: <code>NEXT_TO</code> for next-door areas, <code>PART_OF</code> for the whole city,
+      <code>SIMILAR_TO</code> for similar brands.</div>
+  </div>`;
+
+// ---------------------------------------------------------------- steps
+const S = D.summary;
+const STEPS = [
+  { b: "0 · Spreadsheet way", t: "The spreadsheet way",
+    p: `${D.sheets.length} linked sheets. Matching <b>one</b> wish means a chain of lookups across ${chain.length} of them.` },
+  { b: "1 · Ravi", t: "One buyer, many wishes",
+    p: `Ravi wants <b>${ravi.length} different things</b>. Each wish has its own budget, brands and needs, so each is matched separately.` },
+  { b: "2 · Everyone", t: "Everyone's wishes",
+    p: `<b>${D.sheets[0][1]} buyers · ${fmt(D.wishes.length)} wishes</b> · ${cats.length} products · 28 areas in 2 cities. Ravi's ${ravi.length} wishes are ringed.` },
+  { b: "3 · Groups", t: "Similar wishes form groups",
+    p: `Same product, a shared brand, budgets that all overlap, nearby areas. Each of Ravi's wishes found its own group. Overall: <b>${fmt(S.grouped)} of ${fmt(D.wishes.length)}</b> wishes grouped.` },
+  { b: "4 · Dealers", t: "Dealers: many products, many branches",
+    p: `<b>${D.dealers.length} shops</b> with 1–4 branches each, stocking ${fmt(D.sheets[8][1])} product models at their own prices.` },
+  { b: "5 · Match", t: "Each group meets a product in stock nearby",
+    p: `Best model per group and the discount to ask for. Dashed lines: one-stop shops that can serve several of Ravi's groups.` +
+       (S.with_product ? ` Overall: <b>${fmt(S.with_product)} groups</b> matched to a product nearby.` : "") },
+];
+const stepsEl = document.getElementById("steps");
+STEPS.forEach((s, i) => { const b = document.createElement("button"); b.textContent = s.b; b.onclick = () => go(i); stepsEl.appendChild(b); });
+
+let cur = 0;
+function go(n) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, n));
+  [...stepsEl.children].forEach((b, i) => b.classList.toggle("on", i === cur));
+  document.getElementById("capn").textContent = `Step ${cur} of ${STEPS.length - 1}`;
+  document.getElementById("capt").textContent = STEPS[cur].t;
+  document.getElementById("capp").innerHTML = STEPS[cur].p;
+
+  show(document.getElementById("excel"), cur === 0);
+  show(raviNode, cur === 1); show(gLinks1, cur === 1); show(gCards, cur === 1);
+  show(gDealerHeads, cur === 4); show(gDealers, cur >= 4); show(gMatchHead, cur === 5);
+  show(gGroupCards, cur === 5); show(gMatchLinks, cur === 5);
+  D.dealers.forEach(d => {
+    const e = dealerEl[d.name], p = cur === 5 && pos5[d.name] ? pos5[d.name] : dealerPos[d.name];
+    place(e, p.x, p.y);
+    e.style.opacity = cur === 5 && !pos5[d.name] ? 0 : 1;
+    show(e.notes, cur === 5); show(e.short, cur === 4);
+  });
+
+  D.wishes.forEach(w => {
+    const e = dots[w.id];
+    const p = cur <= 1 ? (w.ravi ? cardPos[ravi.findIndex(r => r.id === w.id)] : scatter[w.id])
+            : cur === 2 ? scatter[w.id] : cur === 3 ? inCluster[w.id] : shrink(inCluster[w.id]);
+    place(e, p.x, p.y);
+    const highlight = w.ravi || memberOf[w.id];
+    e.style.opacity = cur === 0 || cur === 1 || cur === 5 ? 0 : (cur === 4 && !highlight ? 0.45 : 1);
+    e.classList.toggle("ring", Boolean(w.ravi || (cur === 3 && memberOf[w.id])));
+    e.setAttribute("r", cur === 4 ? (w.ravi ? 4 : memberOf[w.id] ? 2.8 : 2) : w.ravi ? 6.5 : cur === 3 && memberOf[w.id] ? 5 : 3.6);
+  });
+  cats.forEach(c => {
+    const g = clusterLabel[c], p = clusterCenter[c];
+    if (cur >= 4) { const s = shrink(p); place(g, s.x, s.y, 0.6); } else place(g, p.x, p.y);
+    g.style.opacity = cur === 3 || cur === 4 ? 1 : 0;
+    show(g.detail, cur === 3);
+  });
+  drawGroupLinks(cur === 3 || cur === 4 ? cur : null);
+}
+
+function drawGroupLinks(step) {
+  gGroupLinks.innerHTML = "";
+  show(gGroupLinks, step !== null);
+  if (step === null) return;
+  const pos = id => step === 3 ? inCluster[id] : shrink(inCluster[id]);
+  ravi.forEach(r => r.members.filter(m => m.id !== r.id).forEach(m => {
+    const a = pos(r.id), b = pos(m.id);
+    el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "link strong", "stroke-width": step === 3 ? 1.6 : 1 }, gGroupLinks);
+  }));
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " ") go(cur + 1);
+  if (e.key === "ArrowLeft") go(cur - 1);
+});
+const start = parseInt(new URLSearchParams(location.search).get("step") || "0", 10);
+go(start);
+</script>
+</body>
+</html>
