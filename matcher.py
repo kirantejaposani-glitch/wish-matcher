@@ -1,30 +1,38 @@
 """
 matcher.py - the I WISH matching agent, running on the Relate graph in wishes.rl
 
-For one wish it:
-  1. looks for buyers with a matching wish (same product, a shared brand,
-     overlapping budget, same area)
-  2. if there are not enough of them, loosens ONE condition at a time:
-     next-door areas -> whole city -> budget +/-15% -> similar brands
-  3. finds dealers near the group that carry the brand most of the group accepts,
-     and checks warranty, free installation, free delivery and service centres
-  4. spots bundle deals (group members who also want another product that
-     the same dealer sells)
-  5. saves the proposed group back into the graph
+The flow for one wish:
+  1. WISH -> WISHES   find buyers with a matching wish (same product type, a shared
+                      brand, overlapping budget, same area)
+  2. LOOSEN           not enough buyers? loosen ONE condition at a time:
+                      next-door areas -> whole city -> budget +/-15% -> similar brands
+                      (and say what to ask the buyer before loosening)
+  3. GROUP            keep only buyers whose budgets ALL overlap, so the group has
+                      one shared price range
+  4. GROUP -> PRODUCTS  find real product models in stock at dealer branches near the
+                      group, in brands the group accepts. For each: list price, the
+                      discount the group must ask for, and any gaps (warranty, free
+                      installation, free delivery, service centre nearby)
+  5. BUNDLE           members who also want another product the same dealer stocks
+  6. SAVE             write the group back into the graph
 
 Run:
-  python matcher.py W001          one wish
-  python matcher.py --buyer Meena every wish of one buyer
-  python matcher.py --all         every open wish
+  python matcher.py W001           one wish
+  python matcher.py --buyer Meena  every wish of one buyer
+  python matcher.py --all          every open wish, plus a summary
 Output is printed and also written to matcher_output.txt
 """
+import math
 import sys
 from collections import Counter
 
 import relate
 
 DB_PATH = "wishes.rl"
-BUDGET_STRETCH = 0.15
+BUDGET_STRETCH = 0.15      # how far the budget may be loosened
+MAX_DISCOUNT_ASK = 0.25    # don't propose products needing more than 25% off
+MIN_DISCOUNT_ASK = 0.80    # don't propose products more than 20% below the group's range
+TOP_PRODUCTS = 5
 
 
 # ------------------------------------------------------------------ graph reads
@@ -47,7 +55,13 @@ def load_wish(db, wish_id):
 
 def neighbour_areas(db, area):
     rows = q(db, "MATCH (:Area {name: $a})-[:NEXT_TO]-(n:Area) RETURN collect(DISTINCT n.name) AS n", {"a": area})
-    return [area] + rows[0]["n"]
+    return [area] + sorted(rows[0]["n"])
+
+
+def neighbours_of_all(db, areas):
+    rows = q(db, "UNWIND $areas AS a MATCH (:Area {name: a})-[:NEXT_TO]-(n:Area) RETURN collect(DISTINCT n.name) AS n",
+             {"areas": areas})
+    return sorted(set(areas) | set(rows[0]["n"]))
 
 
 def city_areas(db, city):
@@ -76,16 +90,17 @@ def find_matches(db, wish_id, areas, lo, hi, brands):
              {"id": wish_id, "areas": areas, "lo": lo, "hi": hi, "brands": brands})
 
 
-def find_dealers(db, category, areas, brands):
+def find_products(db, category, areas, brands):
+    """Every model of the wanted brands, in stock at a dealer branch in or next to the group's areas."""
     return q(db, """
-        MATCH (d:Dealer)-[:SELLS]->(:Category {name: $cat}), (d)-[:IN]->(a:Area),
-              (d)-[:CARRIES]->(b:Brand)
+        MATCH (d:Dealer)-[s:STOCKS]->(p:Product)-[:IS_A]->(:Category {name: $cat}),
+              (p)-[:OF_BRAND]->(b:Brand), (d)-[:HAS_BRANCH_IN]->(a:Area)
         WHERE a.name IN $areas AND b.name IN $brands
-        OPTIONAL MATCH (b)-[:SERVICE_CENTRE_IN]->(s:Area) WHERE s.name IN $areas
-        RETURN d.name AS dealer, a.name AS area, d.warranty AS warranty,
-               d.free_install AS install, d.free_delivery AS delivery,
-               collect(DISTINCT b.name) AS brands, collect(DISTINCT s.name) AS service_areas
-        ORDER BY size(brands) DESC""", {"cat": category, "areas": areas, "brands": brands})
+        OPTIONAL MATCH (b)-[:SERVICE_CENTRE_IN]->(sc:Area) WHERE sc.name IN $areas
+        RETURN d.name AS dealer, collect(DISTINCT a.name) AS branches, p.name AS product, b.name AS brand,
+               p.warranty AS warranty, s.price AS price, d.free_install AS install,
+               d.free_delivery AS delivery, collect(DISTINCT sc.name) AS service_areas""",
+             {"cat": category, "areas": areas, "brands": brands})
 
 
 def find_bundles(db, members, category, areas):
@@ -94,39 +109,43 @@ def find_bundles(db, members, category, areas):
         WHERE b.name IN $members AND c.name <> $cat
         WITH c, collect(DISTINCT b.name) AS buyers
         WHERE size(buyers) >= 2
-        MATCH (d:Dealer)-[:SELLS]->(c), (d)-[:SELLS]->(:Category {name: $cat}), (d)-[:IN]->(a:Area)
+        MATCH (d:Dealer)-[:STOCKS]->(:Product)-[:IS_A]->(c),
+              (d)-[:STOCKS]->(:Product)-[:IS_A]->(:Category {name: $cat}),
+              (d)-[:HAS_BRANCH_IN]->(a:Area)
         WHERE a.name IN $areas
-        RETURN c.name AS other, buyers, collect(d.name) AS dealers""",
+        RETURN c.name AS other, buyers, collect(DISTINCT d.name) AS dealers""",
              {"members": members, "cat": category, "areas": areas})
 
 
 # ------------------------------------------------------------------ graph write
-def save_group(db, wish_id, step, wish_ids):
+def save_group(db, wish_id, step, wish_ids, price_lo, price_hi):
     group_id = "G-" + wish_id
     db.execute("MATCH (g:Group {id: $g}) DETACH DELETE g", {"g": group_id})
-    db.execute("CREATE (:Group {id: $g, step: $s, status: 'proposed'})", {"g": group_id, "s": step})
+    db.execute("CREATE (:Group {id: $g, step: $s, price_min: $lo, price_max: $hi, status: 'proposed'})",
+               {"g": group_id, "s": step, "lo": price_lo, "hi": price_hi})
     db.execute("UNWIND $ids AS i MATCH (g:Group {id: $g}), (w:Wish {id: i}) CREATE (w)-[:MEMBER_OF]->(g)",
                {"g": group_id, "ids": wish_ids})
     db.commit()
     return group_id
 
 
-# ------------------------------------------------------------------ the loosening ladder
+# ------------------------------------------------------------------ step 1-3: wish -> group
 def build_steps(db, w):
     near = neighbour_areas(db, w["area"])
     city = city_areas(db, w["city"])
     lo_wide = int(w["min"] * (1 - BUDGET_STRETCH))
     hi_wide = int(w["max"] * (1 + BUDGET_STRETCH))
     similar = similar_brands(db, w["brands"], w["category"])
+    extra = [b for b in similar if b not in w["brands"]]
     return [
         ("exact match", [w["area"]], w["min"], w["max"], w["brands"], ""),
         ("next-door areas", near, w["min"], w["max"], w["brands"],
          f"include areas next to {w['area']} ({', '.join(near[1:])})"),
         ("whole city", city, w["min"], w["max"], w["brands"], f"include all of {w['city']}"),
         ("budget +/-15%", city, lo_wide, hi_wide, w["brands"],
-         f"stretch budget to {rupees(lo_wide)}-{rupees(hi_wide)}"),
+         f"stretch the budget to {rupees(lo_wide)}-{rupees(hi_wide)}"),
         ("similar brands", city, lo_wide, hi_wide, similar,
-         f"also accept similar brands ({', '.join(b for b in similar if b not in w['brands'])})"),
+         f"also accept similar brands ({', '.join(extra)})" if extra else ""),
     ]
 
 
@@ -137,12 +156,13 @@ def overlap(m, lo, hi):
 def keep_compatible(matches, lo, hi):
     """Every member's budget must overlap with EVERYONE, not just the lead.
     Add buyers one by one (biggest overlap first) while a shared price range survives."""
-    kept = []
+    kept, seen = [], set()
     for m in sorted(matches, key=lambda m: -overlap(m, lo, hi)):
         new_lo, new_hi = max(lo, m["min"]), min(hi, m["max"])
-        if new_lo > new_hi:
+        if new_lo > new_hi or m["buyer"] in seen:
             continue
         kept.append(m)
+        seen.add(m["buyer"])  # one wish per buyer
         lo, hi = new_lo, new_hi
     return kept, lo, hi
 
@@ -155,8 +175,41 @@ def first_step_that_works(db, wish_id, w, steps):
         found = find_matches(db, wish_id, areas, lo, hi, brands)
         matches, price_lo, price_hi = keep_compatible(found, lo, hi)
         if len(matches) >= needed:
-            return step_no, label, changes, matches, areas, (price_lo, price_hi)
-    return None, None, changes, [], [], None
+            return step_no, label, changes, matches, (price_lo, price_hi)
+    return None, None, changes, [], None
+
+
+# ------------------------------------------------------------------ step 4: group -> products
+def group_brands(w, matches):
+    """Brands at least half the group (lead included) accepts, most popular first."""
+    votes = Counter(w["brands"]) + Counter(b for m in matches for b in m["shared"])
+    size = len(matches) + 1
+    keep = [b for b, n in votes.most_common() if n >= math.ceil(size / 2)]
+    return keep, votes, size
+
+
+def product_gaps(p, w):
+    gaps = []
+    gaps += [f"warranty {p['warranty']} yr"] if p["warranty"] < w["warranty"] else []
+    gaps += ["no free install"] if w["install"] and not p["install"] else []
+    gaps += ["no free delivery"] if w["delivery"] and not p["delivery"] else []
+    gaps += ["no service centre nearby"] if w["service"] and not p["service_areas"] else []
+    return gaps
+
+
+def score_products(products, w, price_lo, price_hi):
+    """distance = how far the list price is from the group's range (0 = inside it)."""
+    scored = []
+    for p in products:
+        discount = max(0.0, (p["price"] - price_hi) / p["price"])
+        below = max(0.0, (price_lo - p["price"]) / price_lo)
+        too_dear = discount > MAX_DISCOUNT_ASK
+        too_basic = p["price"] < price_lo * MIN_DISCOUNT_ASK
+        if too_dear or too_basic:
+            continue
+        scored.append({**p, "discount": discount, "below": below, "distance": discount + below,
+                       "gaps": product_gaps(p, w), "target": min(p["price"], price_hi)})
+    return sorted(scored, key=lambda p: (len(p["gaps"]), p["distance"], -p["price"]))
 
 
 # ------------------------------------------------------------------ text helpers
@@ -168,76 +221,77 @@ def yes_no(flag):
     return "yes" if flag else "no"
 
 
-def dealer_gaps(d, w):
-    gaps = []
-    gaps += [f"warranty only {d['warranty']} yr"] if d["warranty"] < w["warranty"] else []
-    gaps += ["no free installation"] if w["install"] and not d["install"] else []
-    gaps += ["no free delivery"] if w["delivery"] and not d["delivery"] else []
-    gaps += ["no service centre nearby"] if w["service"] and not d["service_areas"] else []
-    return gaps
-
-
 def describe_wish(wish_id, w):
     return (f"{wish_id}: {w['buyer']} wants a {w['category']} in {w['area']}, {w['city']}\n"
             f"  budget {rupees(w['min'])}-{rupees(w['max'])} | brands {', '.join(sorted(w['brands']))}\n"
             f"  needs: warranty >= {w['warranty']} yr, free install {yes_no(w['install'])}, "
             f"free delivery {yes_no(w['delivery'])}, service centre nearby {yes_no(w['service'])}\n"
-            f"  group size wanted: {w['min_group']} buyers")
+            f"  will join a group of at least {w['min_group']} buyers")
+
+
+def price_note(p):
+    if p["discount"] > 0:
+        return f"ask {p['discount'] * 100:.0f}% off -> {rupees(p['target'])}"
+    if p["below"] > 0:
+        return f"{p['below'] * 100:.0f}% below the group's range (cheaper, smaller model)"
+    return "already inside the group's range"
+
+
+def describe_product(p):
+    ask = price_note(p)
+    fit = "meets all needs" if not p["gaps"] else "gaps: " + ", ".join(p["gaps"])
+    return (f"    - {p['product']:<30} {p['dealer']} ({', '.join(sorted(p['branches']))})\n"
+            f"      list {rupees(p['price'])}, {ask} | {fit}")
 
 
 # ------------------------------------------------------------------ one wish, start to finish
 def match_wish(db, wish_id):
     w = load_wish(db, wish_id)
     if w is None:
-        return f"{wish_id}: not found\n"
+        return f"{wish_id}: not found\n", None
     out = [describe_wish(wish_id, w), ""]
     steps = build_steps(db, w)
-    step_no, label, changes, matches, areas, price = first_step_that_works(db, wish_id, w, steps)
+    step_no, label, changes, matches, price = first_step_that_works(db, wish_id, w, steps)
 
     if step_no is None:
         out.append("  NO GROUP YET, even after loosening everything. The wish stays open and waits.")
-        return "\n".join(out) + "\n"
+        return "\n".join(out) + "\n", {"step": None}
 
-    out.append(f"  GROUP FOUND at step {step_no}: {label}")
+    out.append(f"  1) GROUP FOUND at step {step_no} ({label}): {len(matches) + 1} buyers")
     for m in matches:
-        out.append(f"    - {m['buyer']:<10} {m['area']:<13} {rupees(m['min'])}-{rupees(m['max'])}"
+        out.append(f"    - {m['buyer']:<12} {m['area']:<14} {rupees(m['min'])}-{rupees(m['max'])}"
                    f"  shared brands: {', '.join(sorted(m['shared']))}")
 
     if changes:
         out.append("")
         out.append(f"  ASK {w['buyer'].upper()} FIRST (no exact group, so the agent suggests):")
-        out.append(f"    \"Would you {' and '.join(changes)}? Then you can join "
-                   f"{len(matches)} other buyers.\"")
+        out.append(f"    \"Would you {' and '.join(changes)}? Then you can join {len(matches)} other buyers.\"")
 
     out.append("")
-    out.append(f"  PRICE RANGE THE WHOLE GROUP AGREES ON: {rupees(price[0])}-{rupees(price[1])}")
+    out.append(f"  2) PRICE RANGE THE WHOLE GROUP AGREES ON: {rupees(price[0])}-{rupees(price[1])}")
 
-    brand_votes = Counter(b for m in matches for b in m["shared"])
-    top_brands = [b for b, n in brand_votes.most_common() if n == brand_votes.most_common(1)[0][1]]
-    out.append("")
-    out.append(f"  BEST BRAND TO BARGAIN FOR: {', '.join(top_brands)} "
-               f"(accepted by {brand_votes[top_brands[0]]} of {len(matches)} matched buyers)")
+    brands, votes, size = group_brands(w, matches)
+    out.append(f"  3) BRANDS THE GROUP AGREES ON: " +
+               ", ".join(f"{b} ({votes[b]}/{size})" for b in brands))
 
-    group_areas = sorted(set(areas) | {m["area"] for m in matches})
-    dealers = find_dealers(db, w["category"], group_areas, top_brands)
+    group_areas = sorted({w["area"]} | {m["area"] for m in matches})
+    search_areas = neighbours_of_all(db, group_areas)
+    products = score_products(find_products(db, w["category"], search_areas, brands), w, price[0], price[1])
     out.append("")
-    out.append("  DEALERS THE BOT SHOULD EMAIL:" if dealers else "  No dealer nearby carries that brand yet.")
-    for d in dealers:
-        gaps = dealer_gaps(d, w)
-        verdict = "meets all needs" if not gaps else "gaps: " + ", ".join(gaps)
-        out.append(f"    - {d['dealer']} ({d['area']}) carries {', '.join(sorted(d['brands']))} -> {verdict}")
+    out.append(f"  4) PRODUCTS IN STOCK NEAR THE GROUP (dealer branches in {len(search_areas)} nearby areas):")
+    out += [describe_product(p) for p in products[:TOP_PRODUCTS]]
+    out += ["    none yet - no nearby dealer stocks these brands in this price range"] if not products else []
 
     members = [w["buyer"]] + [m["buyer"] for m in matches]
-    bundles = find_bundles(db, members, w["category"], group_areas)
-    for b in bundles:
+    for b in find_bundles(db, members, w["category"], search_areas):
         out.append("")
-        out.append(f"  BUNDLE IDEA: {', '.join(sorted(b['buyers']))} also want a {b['other']}. "
-                   f"{', '.join(b['dealers'])} sells both, so ask for a combined price.")
+        out.append(f"  5) BUNDLE IDEA: {', '.join(sorted(b['buyers']))} also want a {b['other']}. "
+                   f"{', '.join(sorted(b['dealers'])[:3])} stock both - ask for a combined price.")
 
-    group_id = save_group(db, wish_id, label, [wish_id] + [m["wish"] for m in matches])
+    group_id = save_group(db, wish_id, label, [wish_id] + [m["wish"] for m in matches], price[0], price[1])
     out.append("")
     out.append(f"  Saved as {group_id} in wishes.rl")
-    return "\n".join(out) + "\n"
+    return "\n".join(out) + "\n", {"step": label, "products": len(products)}
 
 
 # ------------------------------------------------------------------ command line
@@ -248,15 +302,28 @@ def wish_ids_from_args(db, args):
         return [r["id"] for r in q(db, "MATCH (w:Wish {status: 'open'}) RETURN w.id AS id ORDER BY id")]
     if args[0] == "--buyer":
         return [r["id"] for r in q(db, "MATCH (:Buyer {name: $n})-[:WISHES]->(w:Wish) RETURN w.id AS id ORDER BY id",
-                                   {"n": args[1]})]
+                                   {"n": " ".join(args[1:])})]
     return args
+
+
+def summary(results):
+    steps = Counter(r["step"] for r in results)
+    grouped = len(results) - steps[None]
+    with_products = sum(1 for r in results if r["step"] and r["products"])
+    lines = ["", "=" * 60, f"SUMMARY: {len(results)} wishes checked",
+             f"  grouped: {grouped}   still waiting: {steps[None]}",
+             f"  groups with a product in stock nearby: {with_products}"]
+    lines += [f"  found at '{s}': {n}" for s, n in steps.items() if s]
+    return "\n".join(lines) + "\n"
 
 
 def main():
     db = relate.connect(DB_PATH)
-    ids = wish_ids_from_args(db, sys.argv[1:])
-    report = "\n".join(match_wish(db, i) for i in ids)
+    args = sys.argv[1:]
+    pairs = [match_wish(db, i) for i in wish_ids_from_args(db, args)]
     db.close()
+    report = "\n".join(text for text, _ in pairs)
+    report += summary([r for _, r in pairs if r]) if args[:1] == ["--all"] else ""
     print(report)
     with open("matcher_output.txt", "w") as f:
         f.write(report)
