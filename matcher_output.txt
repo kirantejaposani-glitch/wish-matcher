@@ -1,0 +1,1255 @@
+W001: Ravi wants a TV in Kondapur, Hyderabad
+  budget Rs 50k-Rs 90k | brands LG, Samsung, Sony
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Priya      Kondapur      Rs 60k-Rs 1.0L  shared brands: LG, Samsung
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: LG, Sony
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 80k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  BUNDLE IDEA: Priya, Ravi also want a Fridge. Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W001 in wishes.rl
+
+W002: Ravi wants a Fridge in Kondapur, Hyderabad
+  budget Rs 30k-Rs 50k | brands LG, Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Priya      Kondapur      Rs 35k-Rs 60k  shared brands: Samsung
+    - Lokesh     Kondapur      Rs 20k-Rs 41k  shared brands: Samsung
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 35k-Rs 41k
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Sri Balaji Electronics (Kondapur) carries Samsung -> meets all needs
+
+  BUNDLE IDEA: Priya, Ravi also want a TV. Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W002 in wishes.rl
+
+W003: Priya wants a TV in Kondapur, Hyderabad
+  budget Rs 60k-Rs 1.0L | brands LG, Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: LG, Samsung
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 80k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  BUNDLE IDEA: Priya, Ravi also want a Fridge. Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W003 in wishes.rl
+
+W004: Arjun wants a TV in Kondapur, Hyderabad
+  budget Rs 45k-Rs 80k | brands LG, Sony
+  needs: warranty >= 2 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: LG, Sony
+    - Priya      Kondapur      Rs 60k-Rs 1.0L  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 80k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  BUNDLE IDEA: Priya, Ravi also want a Fridge. Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W004 in wishes.rl
+
+W005: Priya wants a Fridge in Kondapur, Hyderabad
+  budget Rs 35k-Rs 60k | brands Samsung
+  needs: warranty >= 1 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Ravi       Kondapur      Rs 30k-Rs 50k  shared brands: Samsung
+    - Lokesh     Kondapur      Rs 20k-Rs 41k  shared brands: Samsung
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 35k-Rs 41k
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Sri Balaji Electronics (Kondapur) carries Samsung -> meets all needs
+
+  BUNDLE IDEA: Priya, Ravi also want a TV. Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W005 in wishes.rl
+
+W006: Meena wants a TV in Ameerpet, Hyderabad
+  budget Rs 1.2L-Rs 1.5L | brands Sony
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Nandini    Ameerpet      Rs 1.0L-Rs 1.5L  shared brands: Sony
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Sony
+    - Kiran      Kukatpally    Rs 95k-Rs 1.3L  shared brands: Sony
+    - Pranitha   Kukatpally    Rs 1.0L-Rs 1.3L  shared brands: Sony
+
+  ASK MEENA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Ameerpet (Kukatpally, Secunderabad)? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.2L-Rs 1.3L
+
+  BEST BRAND TO BARGAIN FOR: Sony (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Sony -> meets all needs
+
+  Saved as G-W006 in wishes.rl
+
+W007: Kiran wants a TV in Kukatpally, Hyderabad
+  budget Rs 95k-Rs 1.3L | brands LG, Sony
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Nandini    Ameerpet      Rs 1.0L-Rs 1.5L  shared brands: Sony
+    - Pranitha   Kukatpally    Rs 1.0L-Rs 1.3L  shared brands: LG, Sony
+    - Meena      Ameerpet      Rs 1.2L-Rs 1.5L  shared brands: Sony
+
+  ASK KIRAN FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet)? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.2L-Rs 1.3L
+
+  BEST BRAND TO BARGAIN FOR: Sony (accepted by 3 of 3 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Sony -> meets all needs
+
+  Saved as G-W007 in wishes.rl
+
+W008: Sana wants a TV in Secunderabad, Hyderabad
+  budget Rs 1.0L-Rs 1.4L | brands Samsung, Sony
+  needs: warranty >= 1 yr, free install no, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Vineela    Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+    - Sravan     Secunderabad  Rs 66k-Rs 1.1L  shared brands: Samsung
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.1L
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Samsung -> meets all needs
+
+  Saved as G-W008 in wishes.rl
+
+W009: Anil wants a Laptop in Indiranagar, Bengaluru
+  budget Rs 1.2L-Rs 1.5L | brands Dell
+  needs: warranty >= 2 yr, free install yes, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W010: Bhavya wants a TV in LB Nagar, Hyderabad
+  budget Rs 66k-Rs 90k | brands LG, Samsung, Sony
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Imran      LB Nagar      Rs 66k-Rs 1.0L  shared brands: Sony
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 78k-Rs 90k
+
+  BEST BRAND TO BARGAIN FOR: Sony, LG (accepted by 1 of 2 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W010 in wishes.rl
+
+W011: Chaitanya wants a Fridge in Madhapur, Hyderabad
+  budget Rs 48k-Rs 62k | brands Godrej, LG, Whirlpool
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Godrej, LG, Whirlpool
+    - Tarun      Dilsukhnagar  Rs 48k-Rs 76k  shared brands: LG
+    - Mahesh     Secunderabad  Rs 55k-Rs 69k  shared brands: Godrej
+    - Hema       Kondapur      Rs 41k-Rs 55k  shared brands: Whirlpool
+    - Swathi     Gachibowli    Rs 41k-Rs 55k  shared brands: Godrej, LG
+
+  ASK CHAITANYA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Madhapur (Kondapur, Hitech City, Kukatpally) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 55k-Rs 55k
+
+  BEST BRAND TO BARGAIN FOR: LG, Godrej (accepted by 3 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Godrej, LG -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries Godrej, LG -> gaps: no free installation
+    - Ameerpet Mega Store (Ameerpet) carries Godrej -> meets all needs
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  BUNDLE IDEA: Hema, Swathi also want a TV. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W011 in wishes.rl
+
+W012: Deepa wants a TV in Dilsukhnagar, Hyderabad
+  budget Rs 90k-Rs 1.4L | brands Samsung, TCL
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Imran      LB Nagar      Rs 66k-Rs 1.0L  shared brands: TCL
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: TCL
+    - Bhavya     LB Nagar      Rs 66k-Rs 90k  shared brands: Samsung
+
+  ASK DEEPA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Dilsukhnagar (LB Nagar)? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 90k-Rs 90k
+
+  BEST BRAND TO BARGAIN FOR: TCL (accepted by 2 of 3 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries TCL -> gaps: warranty only 1 yr, no free delivery, no service centre nearby
+
+  Saved as G-W012 in wishes.rl
+
+W013: Deepa wants a Laptop in Ameerpet, Hyderabad
+  budget Rs 1.2L-Rs 1.7L | brands Apple, Dell
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Bindu      LB Nagar      Rs 1.4L-Rs 1.7L  shared brands: Apple
+    - Omkar      Secunderabad  Rs 88k-Rs 1.4L  shared brands: Apple, Dell
+    - Yash       LB Nagar      Rs 88k-Rs 1.4L  shared brands: Dell
+
+  ASK DEEPA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Ameerpet (Kukatpally, Secunderabad) and include all of Hyderabad? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.4L-Rs 1.4L
+
+  BEST BRAND TO BARGAIN FOR: Apple, Dell (accepted by 2 of 3 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Hitech Digital World (Hitech City) carries Apple, Dell -> gaps: warranty only 1 yr, no free delivery
+
+  BUNDLE IDEA: Deepa, Yash also want a TV. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W013 in wishes.rl
+
+W014: Eshwar wants a TV in Whitefield, Bengaluru
+  budget Rs 1.0L-Rs 1.5L | brands Samsung, TCL, Xiaomi
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W015: Farah wants a Car in Gachibowli, Hyderabad
+  budget Rs 5.0L-Rs 9.0L | brands Hyundai, Maruti, Tata
+  needs: warranty >= 3 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Madhavi    LB Nagar      Rs 6.0L-Rs 10.0L  shared brands: Hyundai, Maruti, Tata
+    - Keerthi    Dilsukhnagar  Rs 7.0L-Rs 10.0L  shared brands: Maruti, Tata
+    - Teja       Kondapur      Rs 8.0L-Rs 12.0L  shared brands: Hyundai, Tata
+    - Vamsi      Dilsukhnagar  Rs 9.0L-Rs 11.0L  shared brands: Hyundai, Maruti, Tata
+
+  ASK FARAH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Gachibowli (Kondapur, Hitech City) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 9.0L-Rs 9.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata (accepted by 4 of 4 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W015 in wishes.rl
+
+W016: Farah wants a TV in Hitech City, Hyderabad
+  budget Rs 1.0L-Rs 1.4L | brands LG
+  needs: warranty >= 3 yr, free install yes, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Kiran      Kukatpally    Rs 95k-Rs 1.3L  shared brands: LG
+    - Pranitha   Kukatpally    Rs 1.0L-Rs 1.3L  shared brands: LG
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: LG
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+
+  ASK FARAH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Hitech City (Kondapur, Gachibowli, Madhapur) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.0L
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> gaps: warranty only 1 yr
+    - Secunderabad Electricals (Secunderabad) carries LG -> gaps: warranty only 2 yr
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr, no free installation
+    - Sri Balaji Electronics (Kondapur) carries LG -> gaps: warranty only 2 yr
+
+  Saved as G-W016 in wishes.rl
+
+W017: Gopi wants a Car in Madhapur, Hyderabad
+  budget Rs 11.0L-Rs 14.0L | brands Hyundai, Maruti, Tata
+  needs: warranty >= 3 yr, free install no, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Naveen     Kondapur      Rs 10.0L-Rs 14.0L  shared brands: Hyundai, Maruti, Tata
+    - Writi      Kukatpally    Rs 11.0L-Rs 13.0L  shared brands: Tata
+    - Teja       Kondapur      Rs 8.0L-Rs 12.0L  shared brands: Hyundai, Tata
+
+  ASK GOPI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Madhapur (Kondapur, Hitech City, Kukatpally)? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 11.0L-Rs 12.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata (accepted by 3 of 3 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W017 in wishes.rl
+
+W018: Harika wants a TV in Madhapur, Hyderabad
+  budget Rs 54k-Rs 90k | brands LG
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: LG
+    - Priya      Kondapur      Rs 60k-Rs 1.0L  shared brands: LG
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: LG
+
+  ASK HARIKA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Madhapur (Kondapur, Hitech City, Kukatpally)? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 80k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 3 of 3 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr, no free installation
+    - Sri Balaji Electronics (Kondapur) carries LG -> gaps: warranty only 2 yr
+
+  BUNDLE IDEA: Priya, Ravi also want a Fridge. Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W018 in wishes.rl
+
+W019: Imran wants a TV in LB Nagar, Hyderabad
+  budget Rs 66k-Rs 1.0L | brands Sony, TCL
+  needs: warranty >= 3 yr, free install no, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Bhavya     LB Nagar      Rs 66k-Rs 90k  shared brands: Sony
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: TCL
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 78k-Rs 90k
+
+  BEST BRAND TO BARGAIN FOR: Sony, TCL (accepted by 1 of 2 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W019 in wishes.rl
+
+W020: Jyothi wants a TV in Kondapur, Hyderabad
+  budget Rs 30k-Rs 54k | brands LG, Sony, Xiaomi
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Usha       Kukatpally    Rs 30k-Rs 54k  shared brands: Sony, Xiaomi
+    - Zoya       Kukatpally    Rs 30k-Rs 54k  shared brands: LG
+    - Yash       Dilsukhnagar  Rs 42k-Rs 90k  shared brands: LG
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: LG, Sony
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: LG, Sony
+    - Harika     Madhapur      Rs 54k-Rs 90k  shared brands: LG
+    - Naveen     Dilsukhnagar  Rs 54k-Rs 78k  shared brands: LG, Xiaomi
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+    - Swathi     LB Nagar      Rs 54k-Rs 90k  shared brands: Xiaomi
+
+  ASK JYOTHI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kondapur (Gachibowli, Madhapur, Hitech City) and include all of Hyderabad? Then you can join 9 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 54k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 7 of 9 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> gaps: no free delivery
+    - Secunderabad Electricals (Secunderabad) carries LG -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: no free installation
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  BUNDLE IDEA: Ravi, Swathi also want a Fridge. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  BUNDLE IDEA: Jyothi, Yash also want a Laptop. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W020 in wishes.rl
+
+W021: Jyothi wants a Laptop in Dilsukhnagar, Hyderabad
+  budget Rs 40k-Rs 72k | brands Apple, HP
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W022: Karthik wants a Laptop in Madhapur, Hyderabad
+  budget Rs 1.0L-Rs 1.4L | brands Lenovo
+  needs: warranty >= 1 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Omkar      Secunderabad  Rs 88k-Rs 1.4L  shared brands: Lenovo
+    - Yash       LB Nagar      Rs 88k-Rs 1.4L  shared brands: Lenovo
+    - Keerthi    Kukatpally    Rs 88k-Rs 1.5L  shared brands: Lenovo
+    - Bindu      LB Nagar      Rs 1.4L-Rs 1.7L  shared brands: Lenovo
+
+  ASK KARTHIK FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Madhapur (Kondapur, Hitech City, Kukatpally) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.4L-Rs 1.4L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  Saved as G-W022 in wishes.rl
+
+W023: Lavanya wants a TV in Kukatpally, Hyderabad
+  budget Rs 78k-Rs 1.1L | brands Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Sravan     Secunderabad  Rs 66k-Rs 1.1L  shared brands: Samsung
+    - Deepa      Dilsukhnagar  Rs 90k-Rs 1.4L  shared brands: Samsung
+    - Priya      Kondapur      Rs 60k-Rs 1.0L  shared brands: Samsung
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+
+  ASK LAVANYA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.0L
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Samsung -> meets all needs
+    - Ameerpet Mega Store (Ameerpet) carries Samsung -> meets all needs
+    - Hitech Digital World (Hitech City) carries Samsung -> meets all needs
+    - Sri Balaji Electronics (Kondapur) carries Samsung -> meets all needs
+
+  Saved as G-W023 in wishes.rl
+
+W024: Mahesh wants a Fridge in Secunderabad, Hyderabad
+  budget Rs 55k-Rs 69k | brands Godrej
+  needs: warranty >= 2 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Godrej
+    - Lokesh     Secunderabad  Rs 62k-Rs 83k  shared brands: Godrej
+
+  ASK MAHESH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Secunderabad (Ameerpet)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 69k
+
+  BEST BRAND TO BARGAIN FOR: Godrej (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Godrej -> meets all needs
+    - Ameerpet Mega Store (Ameerpet) carries Godrej -> meets all needs
+
+  Saved as G-W024 in wishes.rl
+
+W025: Mahesh wants a Laptop in Ameerpet, Hyderabad
+  budget Rs 72k-Rs 1.0L | brands Dell
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W026: Nandini wants a TV in Ameerpet, Hyderabad
+  budget Rs 1.0L-Rs 1.5L | brands Sony
+  needs: warranty >= 3 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Sony
+    - Meena      Ameerpet      Rs 1.2L-Rs 1.5L  shared brands: Sony
+    - Kiran      Kukatpally    Rs 95k-Rs 1.3L  shared brands: Sony
+    - Pranitha   Kukatpally    Rs 1.0L-Rs 1.3L  shared brands: Sony
+
+  ASK NANDINI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Ameerpet (Kukatpally, Secunderabad)? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.2L-Rs 1.3L
+
+  BEST BRAND TO BARGAIN FOR: Sony (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Sony -> meets all needs
+
+  Saved as G-W026 in wishes.rl
+
+W027: Omkar wants a Laptop in Secunderabad, Hyderabad
+  budget Rs 88k-Rs 1.4L | brands Apple, Dell, Lenovo
+  needs: warranty >= 1 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Yash       LB Nagar      Rs 88k-Rs 1.4L  shared brands: Dell, Lenovo
+    - Keerthi    Kukatpally    Rs 88k-Rs 1.5L  shared brands: Lenovo
+    - Karthik    Madhapur      Rs 1.0L-Rs 1.4L  shared brands: Lenovo
+    - Deepa      Ameerpet      Rs 1.2L-Rs 1.7L  shared brands: Apple, Dell
+    - Bindu      LB Nagar      Rs 1.4L-Rs 1.7L  shared brands: Apple, Lenovo
+
+  ASK OMKAR FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Secunderabad (Ameerpet) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.4L-Rs 1.4L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 4 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  BUNDLE IDEA: Deepa, Yash also want a TV. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W027 in wishes.rl
+
+W028: Pooja wants a Fridge in Dilsukhnagar, Hyderabad
+  budget Rs 55k-Rs 76k | brands Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 4: similar brands
+    - Tarun      Dilsukhnagar  Rs 48k-Rs 76k  shared brands: LG
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: LG
+    - Lokesh     Secunderabad  Rs 62k-Rs 83k  shared brands: LG, Samsung
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: LG
+
+  ASK POOJA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Dilsukhnagar (LB Nagar) and include all of Hyderabad and stretch budget to Rs 46k-Rs 87k and also accept similar brands (LG)? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 62k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries LG -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: no free installation
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  Saved as G-W028 in wishes.rl
+
+W029: Rajesh wants a Fridge in Hitech City, Hyderabad
+  budget Rs 62k-Rs 76k | brands Whirlpool
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Whirlpool
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: Whirlpool
+
+  ASK RAJESH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Hitech City (Kondapur, Gachibowli, Madhapur) and include all of Hyderabad? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 62k
+
+  BEST BRAND TO BARGAIN FOR: Whirlpool (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Kukatpally Home Appliances (Kukatpally) carries Whirlpool -> gaps: no free installation
+    - Sri Balaji Electronics (Kondapur) carries Whirlpool -> meets all needs
+
+  Saved as G-W029 in wishes.rl
+
+W030: Sowmya wants a Fridge in Ameerpet, Hyderabad
+  budget Rs 41k-Rs 69k | brands Godrej, LG, Whirlpool
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Mahesh     Secunderabad  Rs 55k-Rs 69k  shared brands: Godrej
+    - Lokesh     Secunderabad  Rs 62k-Rs 83k  shared brands: Godrej, LG
+
+  ASK SOWMYA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Ameerpet (Kukatpally, Secunderabad)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 69k
+
+  BEST BRAND TO BARGAIN FOR: Godrej (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Godrej -> meets all needs
+    - Ameerpet Mega Store (Ameerpet) carries Godrej -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries Godrej -> gaps: no free installation
+
+  Saved as G-W030 in wishes.rl
+
+W031: Tarun wants a Fridge in Dilsukhnagar, Hyderabad
+  budget Rs 48k-Rs 76k | brands LG
+  needs: warranty >= 2 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: LG
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: LG
+    - Lokesh     Secunderabad  Rs 62k-Rs 83k  shared brands: LG
+
+  ASK TARUN FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Dilsukhnagar (LB Nagar) and include all of Hyderabad? Then you can join 3 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 62k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 3 of 3 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries LG -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  Saved as G-W031 in wishes.rl
+
+W032: Usha wants a TV in Kukatpally, Hyderabad
+  budget Rs 30k-Rs 54k | brands Sony, TCL, Xiaomi
+  needs: warranty >= 3 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Jyothi     Kondapur      Rs 30k-Rs 54k  shared brands: Sony, Xiaomi
+    - Zoya       Kukatpally    Rs 30k-Rs 54k  shared brands: TCL
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: Sony
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: Sony
+    - Naveen     Dilsukhnagar  Rs 54k-Rs 78k  shared brands: Xiaomi
+    - Swathi     LB Nagar      Rs 54k-Rs 90k  shared brands: Xiaomi
+
+  ASK USHA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet) and include all of Hyderabad? Then you can join 6 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 54k
+
+  BEST BRAND TO BARGAIN FOR: Xiaomi, Sony (accepted by 3 of 6 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries Xiaomi -> gaps: warranty only 1 yr
+    - Ameerpet Mega Store (Ameerpet) carries Sony -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries Xiaomi -> gaps: warranty only 1 yr, no free installation
+    - Hitech Digital World (Hitech City) carries Sony -> gaps: warranty only 1 yr
+    - Sri Balaji Electronics (Kondapur) carries Sony -> gaps: warranty only 2 yr
+
+  BUNDLE IDEA: Ravi, Swathi also want a Fridge. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W032 in wishes.rl
+
+W033: Vamsi wants a Car in Dilsukhnagar, Hyderabad
+  budget Rs 9.0L-Rs 11.0L | brands Hyundai, Maruti, Tata
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Madhavi    LB Nagar      Rs 6.0L-Rs 10.0L  shared brands: Hyundai, Maruti, Tata
+    - Keerthi    Dilsukhnagar  Rs 7.0L-Rs 10.0L  shared brands: Maruti, Tata
+
+  ASK VAMSI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Dilsukhnagar (LB Nagar)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 9.0L-Rs 10.0L
+
+  BEST BRAND TO BARGAIN FOR: Maruti, Tata (accepted by 2 of 2 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W033 in wishes.rl
+
+W034: Writi wants a Car in Kukatpally, Hyderabad
+  budget Rs 11.0L-Rs 13.0L | brands Tata
+  needs: warranty >= 2 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Gopi       Madhapur      Rs 11.0L-Rs 14.0L  shared brands: Tata
+    - Naveen     Kondapur      Rs 10.0L-Rs 14.0L  shared brands: Tata
+    - Teja       Kondapur      Rs 8.0L-Rs 12.0L  shared brands: Tata
+    - Vamsi      Dilsukhnagar  Rs 9.0L-Rs 11.0L  shared brands: Tata
+
+  ASK WRITI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 11.0L-Rs 11.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata (accepted by 4 of 4 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W034 in wishes.rl
+
+W035: Yash wants a TV in Dilsukhnagar, Hyderabad
+  budget Rs 42k-Rs 90k | brands LG
+  needs: warranty >= 3 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+    - Naveen     Dilsukhnagar  Rs 54k-Rs 78k  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 78k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> gaps: warranty only 1 yr, no free delivery
+
+  Saved as G-W035 in wishes.rl
+
+W036: Yash wants a Laptop in LB Nagar, Hyderabad
+  budget Rs 88k-Rs 1.4L | brands Dell, HP, Lenovo
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Omkar      Secunderabad  Rs 88k-Rs 1.4L  shared brands: Dell, Lenovo
+    - Keerthi    Kukatpally    Rs 88k-Rs 1.5L  shared brands: Lenovo
+    - Karthik    Madhapur      Rs 1.0L-Rs 1.4L  shared brands: Lenovo
+    - Deepa      Ameerpet      Rs 1.2L-Rs 1.7L  shared brands: Dell
+    - Bindu      LB Nagar      Rs 1.4L-Rs 1.7L  shared brands: Lenovo
+
+  ASK YASH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to LB Nagar (Dilsukhnagar) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.4L-Rs 1.4L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 4 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  BUNDLE IDEA: Deepa, Yash also want a TV. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W036 in wishes.rl
+
+W037: Zoya wants a TV in Kukatpally, Hyderabad
+  budget Rs 30k-Rs 54k | brands LG, TCL
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Usha       Kukatpally    Rs 30k-Rs 54k  shared brands: TCL
+    - Harika     Madhapur      Rs 54k-Rs 90k  shared brands: LG
+
+  ASK ZOYA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 54k
+
+  BEST BRAND TO BARGAIN FOR: TCL, LG (accepted by 1 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries TCL -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr, no free installation
+
+  Saved as G-W037 in wishes.rl
+
+W038: Abhinav wants a TV in Madhapur, Hyderabad
+  budget Rs 66k-Rs 90k | brands Sony, Xiaomi
+  needs: warranty >= 2 yr, free install yes, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Ravi       Kondapur      Rs 50k-Rs 90k  shared brands: Sony
+    - Arjun      Kondapur      Rs 45k-Rs 80k  shared brands: Sony
+
+  ASK ABHINAV FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Madhapur (Kondapur, Hitech City, Kukatpally)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 66k-Rs 80k
+
+  BEST BRAND TO BARGAIN FOR: Sony (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Hitech Digital World (Hitech City) carries Sony -> gaps: warranty only 1 yr
+    - Sri Balaji Electronics (Kondapur) carries Sony -> meets all needs
+
+  Saved as G-W038 in wishes.rl
+
+W039: Bindu wants a Laptop in Indiranagar, Bengaluru
+  budget Rs 72k-Rs 1.4L | brands Dell
+  needs: warranty >= 1 yr, free install no, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W040: Bindu wants a Laptop in LB Nagar, Hyderabad
+  budget Rs 1.4L-Rs 1.7L | brands Apple, Lenovo
+  needs: warranty >= 1 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Deepa      Ameerpet      Rs 1.2L-Rs 1.7L  shared brands: Apple
+    - Keerthi    Kukatpally    Rs 88k-Rs 1.5L  shared brands: Lenovo
+    - Karthik    Madhapur      Rs 1.0L-Rs 1.4L  shared brands: Lenovo
+    - Omkar      Secunderabad  Rs 88k-Rs 1.4L  shared brands: Apple, Lenovo
+    - Yash       LB Nagar      Rs 88k-Rs 1.4L  shared brands: Lenovo
+
+  ASK BINDU FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to LB Nagar (Dilsukhnagar) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.4L-Rs 1.4L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 4 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  BUNDLE IDEA: Deepa, Yash also want a TV. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W040 in wishes.rl
+
+W041: Charan wants a TV in LB Nagar, Hyderabad
+  budget Rs 78k-Rs 1.0L | brands LG, TCL, Xiaomi
+  needs: warranty >= 1 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Imran      LB Nagar      Rs 66k-Rs 1.0L  shared brands: TCL
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+    - Bhavya     LB Nagar      Rs 66k-Rs 90k  shared brands: LG
+    - Deepa      Dilsukhnagar  Rs 90k-Rs 1.4L  shared brands: TCL
+    - Yash       Dilsukhnagar  Rs 42k-Rs 90k  shared brands: LG
+    - Swathi     LB Nagar      Rs 54k-Rs 90k  shared brands: Xiaomi
+
+  ASK CHARAN FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to LB Nagar (Dilsukhnagar)? Then you can join 6 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 90k-Rs 90k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 3 of 6 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> gaps: no free delivery
+
+  Saved as G-W041 in wishes.rl
+
+W042: Divya wants a Car in Indiranagar, Bengaluru
+  budget Rs 10.0L-Rs 12.0L | brands Hyundai
+  needs: warranty >= 1 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W043: Ganesh wants a TV in Whitefield, Bengaluru
+  budget Rs 30k-Rs 78k | brands Samsung, Sony, TCL
+  needs: warranty >= 1 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 5 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W044: Hema wants a Fridge in Kondapur, Hyderabad
+  budget Rs 41k-Rs 55k | brands Whirlpool
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 4: similar brands
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Godrej, Whirlpool
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: Godrej, Whirlpool
+    - Swathi     Gachibowli    Rs 41k-Rs 55k  shared brands: Godrej
+    - Mahesh     Secunderabad  Rs 55k-Rs 69k  shared brands: Godrej
+
+  ASK HEMA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kondapur (Gachibowli, Madhapur, Hitech City) and include all of Hyderabad and stretch budget to Rs 34k-Rs 63k and also accept similar brands (Godrej)? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 55k-Rs 55k
+
+  BEST BRAND TO BARGAIN FOR: Godrej (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Godrej -> gaps: warranty only 2 yr
+    - Ameerpet Mega Store (Ameerpet) carries Godrej -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries Godrej -> gaps: warranty only 1 yr, no free installation
+
+  BUNDLE IDEA: Hema, Swathi also want a TV. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W044 in wishes.rl
+
+W045: Hema wants a TV in Indiranagar, Bengaluru
+  budget Rs 42k-Rs 78k | brands Sony
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W046: Lokesh wants a Fridge in Kondapur, Hyderabad
+  budget Rs 20k-Rs 41k | brands Samsung
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 4: similar brands
+    - Ravi       Kondapur      Rs 30k-Rs 50k  shared brands: LG, Samsung
+    - Priya      Kondapur      Rs 35k-Rs 60k  shared brands: Samsung
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: LG
+    - Swathi     Gachibowli    Rs 41k-Rs 55k  shared brands: LG
+
+  ASK LOKESH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kondapur (Gachibowli, Madhapur, Hitech City) and include all of Hyderabad and stretch budget to Rs 17k-Rs 47k and also accept similar brands (LG)? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 41k-Rs 47k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 3 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries LG -> gaps: warranty only 2 yr
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr, no free installation
+    - Sri Balaji Electronics (Kondapur) carries LG -> gaps: warranty only 2 yr
+
+  BUNDLE IDEA: Priya, Ravi, Swathi also want a TV. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W046 in wishes.rl
+
+W047: Lokesh wants a Fridge in Secunderabad, Hyderabad
+  budget Rs 62k-Rs 83k | brands Godrej, LG, Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery no, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Pooja      Dilsukhnagar  Rs 55k-Rs 76k  shared brands: Samsung
+    - Tarun      Dilsukhnagar  Rs 48k-Rs 76k  shared brands: LG
+    - Mahesh     Secunderabad  Rs 55k-Rs 69k  shared brands: Godrej
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Godrej, LG
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: Godrej, LG
+
+  ASK LOKESH FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Secunderabad (Ameerpet) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 62k-Rs 62k
+
+  BEST BRAND TO BARGAIN FOR: LG, Godrej (accepted by 3 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Godrej, LG -> meets all needs
+    - Kukatpally Home Appliances (Kukatpally) carries Godrej, LG -> gaps: no free installation
+    - Ameerpet Mega Store (Ameerpet) carries Godrej -> meets all needs
+    - Sri Balaji Electronics (Kondapur) carries LG -> meets all needs
+
+  Saved as G-W047 in wishes.rl
+
+W048: Madhavi wants a Car in LB Nagar, Hyderabad
+  budget Rs 6.0L-Rs 10.0L | brands Hyundai, Maruti, Tata
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Keerthi    Dilsukhnagar  Rs 7.0L-Rs 10.0L  shared brands: Maruti, Tata
+    - Vamsi      Dilsukhnagar  Rs 9.0L-Rs 11.0L  shared brands: Hyundai, Maruti, Tata
+
+  ASK MADHAVI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to LB Nagar (Dilsukhnagar)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 9.0L-Rs 10.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata, Maruti (accepted by 2 of 2 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W048 in wishes.rl
+
+W049: Naveen wants a Car in Kondapur, Hyderabad
+  budget Rs 10.0L-Rs 14.0L | brands Hyundai, Maruti, Tata
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Gopi       Madhapur      Rs 11.0L-Rs 14.0L  shared brands: Hyundai, Maruti, Tata
+    - Writi      Kukatpally    Rs 11.0L-Rs 13.0L  shared brands: Tata
+    - Teja       Kondapur      Rs 8.0L-Rs 12.0L  shared brands: Hyundai, Tata
+    - Vamsi      Dilsukhnagar  Rs 9.0L-Rs 11.0L  shared brands: Hyundai, Maruti, Tata
+
+  ASK NAVEEN FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kondapur (Gachibowli, Madhapur, Hitech City) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 11.0L-Rs 11.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata (accepted by 4 of 4 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W049 in wishes.rl
+
+W050: Naveen wants a TV in Dilsukhnagar, Hyderabad
+  budget Rs 54k-Rs 78k | brands LG, Xiaomi
+  needs: warranty >= 1 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Yash       Dilsukhnagar  Rs 42k-Rs 90k  shared brands: LG
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 78k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> meets all needs
+
+  Saved as G-W050 in wishes.rl
+
+W051: Pranitha wants a TV in Kukatpally, Hyderabad
+  budget Rs 1.0L-Rs 1.3L | brands LG, Samsung, Sony
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Kiran      Kukatpally    Rs 95k-Rs 1.3L  shared brands: LG, Sony
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung, Sony
+    - Deepa      Dilsukhnagar  Rs 90k-Rs 1.4L  shared brands: Samsung
+    - Farah      Hitech City   Rs 1.0L-Rs 1.4L  shared brands: LG
+    - Nandini    Ameerpet      Rs 1.0L-Rs 1.5L  shared brands: Sony
+    - Vineela    Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+    - Lavanya    Kukatpally    Rs 78k-Rs 1.1L  shared brands: Samsung
+    - Sravan     Secunderabad  Rs 66k-Rs 1.1L  shared brands: Samsung
+    - Imran      LB Nagar      Rs 66k-Rs 1.0L  shared brands: Sony
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: LG
+    - Rohit      Dilsukhnagar  Rs 54k-Rs 1.0L  shared brands: LG
+
+  ASK PRANITHA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet) and include all of Hyderabad? Then you can join 11 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.0L
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 5 of 11 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Samsung -> meets all needs
+    - Ameerpet Mega Store (Ameerpet) carries Samsung -> meets all needs
+    - Hitech Digital World (Hitech City) carries Samsung -> gaps: no free delivery
+    - Sri Balaji Electronics (Kondapur) carries Samsung -> meets all needs
+
+  BUNDLE IDEA: Deepa, Vineela also want a Laptop. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W051 in wishes.rl
+
+W052: Rohit wants a TV in Dilsukhnagar, Hyderabad
+  budget Rs 54k-Rs 1.0L | brands LG
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Yash       Dilsukhnagar  Rs 42k-Rs 90k  shared brands: LG
+    - Naveen     Dilsukhnagar  Rs 54k-Rs 78k  shared brands: LG
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 54k-Rs 78k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries LG -> gaps: warranty only 1 yr, no free delivery
+
+  Saved as G-W052 in wishes.rl
+
+W053: Swathi wants a Fridge in Gachibowli, Hyderabad
+  budget Rs 41k-Rs 55k | brands Godrej, LG
+  needs: warranty >= 3 yr, free install no, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Sowmya     Ameerpet      Rs 41k-Rs 69k  shared brands: Godrej, LG
+    - Ravi       Kondapur      Rs 30k-Rs 50k  shared brands: LG
+    - Chaitanya  Madhapur      Rs 48k-Rs 62k  shared brands: Godrej, LG
+    - Tarun      Dilsukhnagar  Rs 48k-Rs 76k  shared brands: LG
+
+  ASK SWATHI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Gachibowli (Kondapur, Hitech City) and include all of Hyderabad? Then you can join 4 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 48k-Rs 50k
+
+  BEST BRAND TO BARGAIN FOR: LG (accepted by 4 of 4 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries LG -> gaps: warranty only 2 yr
+    - Kukatpally Home Appliances (Kukatpally) carries LG -> gaps: warranty only 1 yr
+    - Sri Balaji Electronics (Kondapur) carries LG -> gaps: warranty only 2 yr
+
+  BUNDLE IDEA: Ravi, Swathi also want a TV. Secunderabad Electricals, Ameerpet Mega Store, Kukatpally Home Appliances, Sri Balaji Electronics sells both, so ask for a combined price.
+
+  Saved as G-W053 in wishes.rl
+
+W054: Swathi wants a TV in LB Nagar, Hyderabad
+  budget Rs 54k-Rs 90k | brands Xiaomi
+  needs: warranty >= 2 yr, free install no, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Naveen     Dilsukhnagar  Rs 54k-Rs 78k  shared brands: Xiaomi
+    - Charan     LB Nagar      Rs 78k-Rs 1.0L  shared brands: Xiaomi
+
+  ASK SWATHI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to LB Nagar (Dilsukhnagar)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 78k-Rs 78k
+
+  BEST BRAND TO BARGAIN FOR: Xiaomi (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Dilsukhnagar TV House (Dilsukhnagar) carries Xiaomi -> gaps: warranty only 1 yr, no service centre nearby
+
+  Saved as G-W054 in wishes.rl
+
+W055: Teja wants a Car in Kondapur, Hyderabad
+  budget Rs 8.0L-Rs 12.0L | brands Hyundai, Tata
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Naveen     Kondapur      Rs 10.0L-Rs 14.0L  shared brands: Hyundai, Tata
+    - Gopi       Madhapur      Rs 11.0L-Rs 14.0L  shared brands: Hyundai, Tata
+
+  ASK TEJA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kondapur (Gachibowli, Madhapur, Hitech City)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 11.0L-Rs 12.0L
+
+  BEST BRAND TO BARGAIN FOR: Tata, Hyundai (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Lakshmi Hyundai (Gachibowli) carries Hyundai -> gaps: no free installation
+
+  Saved as G-W055 in wishes.rl
+
+W056: Teja wants a Laptop in Whitefield, Bengaluru
+  budget Rs 56k-Rs 1.2L | brands Lenovo
+  needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 5 buyers
+
+  NO GROUP YET, even after loosening everything. The wish stays open and waits.
+
+W057: Vineela wants a TV in Secunderabad, Hyderabad
+  budget Rs 1.0L-Rs 1.4L | brands Samsung
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby no
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+    - Sravan     Secunderabad  Rs 66k-Rs 1.1L  shared brands: Samsung
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.1L
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Samsung -> meets all needs
+
+  Saved as G-W057 in wishes.rl
+
+W058: Vineela wants a Laptop in Ameerpet, Hyderabad
+  budget Rs 56k-Rs 1.0L | brands Dell, Lenovo
+  needs: warranty >= 3 yr, free install no, free delivery no, service centre nearby no
+  group size wanted: 5 buyers
+
+  GROUP FOUND at step 2: whole city
+    - Mahesh     Ameerpet      Rs 72k-Rs 1.0L  shared brands: Dell
+    - Omkar      Secunderabad  Rs 88k-Rs 1.4L  shared brands: Dell, Lenovo
+    - Yash       LB Nagar      Rs 88k-Rs 1.4L  shared brands: Dell, Lenovo
+    - Keerthi    Kukatpally    Rs 88k-Rs 1.5L  shared brands: Lenovo
+    - Karthik    Madhapur      Rs 1.0L-Rs 1.4L  shared brands: Lenovo
+
+  ASK VINEELA FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Ameerpet (Kukatpally, Secunderabad) and include all of Hyderabad? Then you can join 5 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.0L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 4 of 5 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  BUNDLE IDEA: Vineela, Yash also want a TV. Ameerpet Mega Store, Hitech Digital World sells both, so ask for a combined price.
+
+  Saved as G-W058 in wishes.rl
+
+W059: Sravan wants a TV in Secunderabad, Hyderabad
+  budget Rs 66k-Rs 1.1L | brands Samsung
+  needs: warranty >= 3 yr, free install yes, free delivery no, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 0: exact match
+    - Sana       Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+    - Vineela    Secunderabad  Rs 1.0L-Rs 1.4L  shared brands: Samsung
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.1L
+
+  BEST BRAND TO BARGAIN FOR: Samsung (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Secunderabad Electricals (Secunderabad) carries Samsung -> gaps: warranty only 2 yr
+
+  Saved as G-W059 in wishes.rl
+
+W060: Keerthi wants a Laptop in Kukatpally, Hyderabad
+  budget Rs 88k-Rs 1.5L | brands Lenovo
+  needs: warranty >= 3 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Karthik    Madhapur      Rs 1.0L-Rs 1.4L  shared brands: Lenovo
+    - Vineela    Ameerpet      Rs 56k-Rs 1.0L  shared brands: Lenovo
+
+  ASK KEERTHI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Kukatpally (Madhapur, Ameerpet)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 1.0L-Rs 1.0L
+
+  BEST BRAND TO BARGAIN FOR: Lenovo (accepted by 2 of 2 matched buyers)
+
+  DEALERS THE BOT SHOULD EMAIL:
+    - Ameerpet Mega Store (Ameerpet) carries Lenovo -> meets all needs
+
+  Saved as G-W060 in wishes.rl
+
+W061: Keerthi wants a Car in Dilsukhnagar, Hyderabad
+  budget Rs 7.0L-Rs 10.0L | brands Maruti, Tata
+  needs: warranty >= 1 yr, free install yes, free delivery yes, service centre nearby yes
+  group size wanted: 3 buyers
+
+  GROUP FOUND at step 1: next-door areas
+    - Madhavi    LB Nagar      Rs 6.0L-Rs 10.0L  shared brands: Maruti, Tata
+    - Vamsi      Dilsukhnagar  Rs 9.0L-Rs 11.0L  shared brands: Maruti, Tata
+
+  ASK KEERTHI FIRST (no exact group, so the agent suggests):
+    "Would you include areas next to Dilsukhnagar (LB Nagar)? Then you can join 2 other buyers."
+
+  PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 9.0L-Rs 10.0L
+
+  BEST BRAND TO BARGAIN FOR: Maruti, Tata (accepted by 2 of 2 matched buyers)
+
+  No dealer nearby carries that brand yet.
+
+  Saved as G-W061 in wishes.rl

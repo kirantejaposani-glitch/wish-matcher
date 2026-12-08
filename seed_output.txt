@@ -1,0 +1,9 @@
+Graph saved to wishes.rl
+Area       12
+Brand      14
+Buyer      46
+Category   4
+City       2
+Dealer     9
+Wish       61
+Links      420
