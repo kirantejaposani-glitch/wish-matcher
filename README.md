@@ -14,7 +14,7 @@ The hard part is the matching. A real wish is never just "a TV". It is:
 - at least 2 years of warranty, free installation, free delivery, a service centre nearby
 - and only if at least 3 buyers join
 
-The same buyer also wants a fridge. Dealers sell many products across several branches. Areas sit inside cities, and some areas are next door to each other. Brands have service centres in some areas and not others.
+The same buyer also wants a fridge, a washing machine, a bike, a gas stove, a mattress… often 6–10 things at once. Dealers sell many products across several branches. Areas sit inside cities, and some areas are next door to each other. Brands have service centres in some areas and not others.
 
 That's a web of connections, not a flat list, so the data lives in a graph.
 
@@ -28,6 +28,8 @@ WISH  ──match──▶  OTHER WISHES  ──▶  GROUP  ──match──▶
                                      + brands)            gaps, bundle deals)
 ```
 
+Every wish is handled **separately**: Ravi's TV wish, his mattress wish and his bike wish each find their own group and their own dealer.
+
 1. **Wish → wishes:** other open wishes for the same product type, sharing at least one brand, with an overlapping budget, in the same area.
 2. **Loosen, one condition at a time** (only if there aren't enough buyers), by walking the graph outward:
    next-door areas (`NEXT_TO`) → whole city (`PART_OF`) → budget ±15% → similar brands (`SIMILAR_TO`).
@@ -36,6 +38,7 @@ WISH  ──match──▶  OTHER WISHES  ──▶  GROUP  ──match──▶
 4. **Group → products:** actual models stocked by dealer branches in or next to the group's areas, in those brands. For each one: list price, the discount the group has to ask for to reach its price, and any gaps against the buyer's needs (warranty, free installation, free delivery, a service centre nearby).
 5. **Bundle deals:** if 2+ members also want another product that a nearby dealer stocks, it suggests asking for a combined price.
 6. **Save:** the proposed group is written back into the graph as a `Group` node.
+7. **Buyer overview** (with `--buyer`): all of one buyer's wishes side by side, plus **one-stop dealers** that meet every need for several of that buyer's groups at once.
 
 ## How it uses Relate
 
@@ -64,32 +67,49 @@ Needs Python 3.9+.
 ```bash
 pip install -r requirements.txt
 python seed.py                  # rebuilds the sample graph in wishes.rl
-python matcher.py --buyer Ravi  # exact match in his own area
-python matcher.py --buyer Meena # no exact match: loosens location to the whole city
+python matcher.py --buyer Ravi  # Ravi's 8 wishes, each matched separately, plus an overview
+python matcher.py --buyer Meena # her TV wish has no exact match, so it loosens location
+python matcher.py W001          # just one wish
 python matcher.py --all         # every open wish, plus a summary
 ```
 
-Output is printed and also saved to `matcher_output.txt`. No API keys or paid services are needed. A full `--all` run takes about 10 seconds.
+Output is printed and also saved to `matcher_output.txt`. No API keys or paid services are needed. A full `--all` run (828 wishes) takes about 1–2 minutes; one buyer takes a few seconds.
 
-Sample result (shortened):
+Sample result for one wish (shortened):
 
 ```
 W001: Ravi wants a TV in Kondapur, Hyderabad
   budget Rs 50k-Rs 90k | brands LG, Samsung, Sony
   needs: warranty >= 2 yr, free install yes, free delivery yes, service centre nearby yes
 
-  1) GROUP FOUND at step 0 (exact match): 4 buyers
-    - Omkar K      Kondapur       Rs 51k-Rs 1.0L  shared brands: Sony
+  1) GROUP FOUND at step 0 (exact match): 5 buyers
     - Priya        Kondapur       Rs 60k-Rs 1.0L  shared brands: LG, Samsung
     - Arjun        Kondapur       Rs 45k-Rs 80k  shared brands: LG, Sony
-  2) PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 80k
-  3) BRANDS THE GROUP AGREES ON: LG (3/4), Sony (3/4), Samsung (2/4)
+    - Ayesha T     Kondapur       Rs 51k-Rs 77k  shared brands: LG, Sony
+    - Sravan M     Kondapur       Rs 60k-Rs 77k  shared brands: LG
+  2) PRICE RANGE THE WHOLE GROUP AGREES ON: Rs 60k-Rs 77k
+  3) BRANDS THE GROUP AGREES ON: LG (5/5), Sony (3/5)
   4) PRODUCTS IN STOCK NEAR THE GROUP:
-    - Sony TV 50 inch      Sri Balaji Electronics (Kondapur, Madhapur)
-      list Rs 1.0L, ask 21% off -> Rs 80k | meets all needs
-    - Sony TV 43 inch      Bajaj Electronics Hub (Nizampet)
-      list Rs 61k, already inside the group's range | gaps: warranty 1 yr
-  5) BUNDLE IDEA: Priya, Ravi also want a Fridge. ... stock both - ask for a combined price.
+    - LG TV 50 inch     Sai Digital (Nizampet)
+      list Rs 1.0L, ask 23% off -> Rs 77k | meets all needs
+    - Sony TV 43 inch   Sri Balaji Electronics (Kondapur, Madhapur)
+      list Rs 62k, already inside the group's range | gaps: warranty 1 yr
+  5) BUNDLE IDEAS:
+    - Ayesha T, Priya, Ravi also want a Fridge -> ... stock both; ask for a combined price
+```
+
+And the overview for a buyer with many wishes:
+
+```
+RAVI: 8 wishes -> 8 joined a group
+  TV               group of 5  (exact match) -> LG TV 50 inch at Sai Digital, ask 23% off -> Rs 77k
+  Fridge           group of 4  (next-door areas) -> Samsung Fridge 260 L at Sai Digital, already inside the group's range
+  Bike             group of 6  (next-door areas) -> Honda Bike 125cc at Varun Motors, already inside the group's range
+  Mattress         group of 4  (exact match) -> Wakefit Mattress Queen Spring at Sleep and Sit Furnishings, ...
+  ...
+  ONE-STOP DEALERS (meet all needs for several of these groups):
+    - Sri Balaji Electronics: 3 wishes (TV, Fridge, Washing Machine)
+    - Kondapur Kitchen World: 2 wishes (Gas Stove, Water Purifier)
 ```
 
 ### Explore the graph yourself
@@ -121,9 +141,9 @@ Optional: if you have the Relate CLI installed, an AI agent (for example Claude 
 
 ## Where the data lives
 
-`wishes.rl` in the repo root. It holds 306 buyers and 432 wishes across 8 product types (TV, fridge, AC, washing machine, laptop, phone, bike, car); 26 dealers with 1–4 branches each, stocking 205 product models at their own list prices; 28 areas in Hyderabad and Bengaluru; 30 brands with service centres; plus the 415 groups the matcher proposed. All names and data are made up and generated with a fixed random seed, so `python seed.py` always rebuilds the same graph.
+`wishes.rl` in the repo root. It holds 106 buyers making 828 wishes (each random buyer makes 6–10 wishes, all for different products) across 14 product types: TV, fridge, AC, washing machine, microwave, laptop, phone, gas stove, mixer grinder, water purifier, mattress, sofa, bike and car. It also holds 45 dealers (electronics, kitchen, furniture and vehicle shops) with 1–4 branches each, stocking 355 product models at their own list prices; 28 areas in Hyderabad and Bengaluru; 53 brands with service centres; and the 807 groups the matcher proposed. All names and data are made up and generated with a fixed random seed, so `python seed.py` always rebuilds the same graph.
 
-Last full run: 415 of 432 wishes grouped (41 exact, 150 next-door areas, 194 whole city, 5 stretched budget, 25 similar brands), 17 still waiting, and 327 groups with a matching product in stock nearby.
+Last full run: 807 of 828 wishes grouped (78 exact, 250 next-door areas, 448 whole city, 10 stretched budget, 21 similar brands), 21 still waiting, and 641 groups with a matching product in stock nearby. A separate check over all 807 saved groups confirmed that each one has a single product type and city, no buyer appears twice, all budgets overlap the group's price range, and each group is at least as big as its buyer asked for.
 
 ## Files
 

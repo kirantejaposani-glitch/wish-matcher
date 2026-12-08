@@ -18,7 +18,7 @@ The flow for one wish:
 
 Run:
   python matcher.py W001           one wish
-  python matcher.py --buyer Meena  every wish of one buyer
+  python matcher.py --buyer Ravi   every wish of one buyer, plus an overview and one-stop dealers
   python matcher.py --all          every open wish, plus a summary
 Output is printed and also written to matcher_output.txt
 """
@@ -230,9 +230,9 @@ def describe_wish(wish_id, w):
 
 
 def price_note(p):
-    if p["discount"] > 0:
+    if p["discount"] >= 0.005:
         return f"ask {p['discount'] * 100:.0f}% off -> {rupees(p['target'])}"
-    if p["below"] > 0:
+    if p["below"] >= 0.005:
         return f"{p['below'] * 100:.0f}% below the group's range (cheaper, smaller model)"
     return "already inside the group's range"
 
@@ -255,7 +255,7 @@ def match_wish(db, wish_id):
 
     if step_no is None:
         out.append("  NO GROUP YET, even after loosening everything. The wish stays open and waits.")
-        return "\n".join(out) + "\n", {"step": None}
+        return "\n".join(out) + "\n", {"step": None, "category": w["category"], "buyer": w["buyer"]}
 
     out.append(f"  1) GROUP FOUND at step {step_no} ({label}): {len(matches) + 1} buyers")
     for m in matches:
@@ -283,15 +283,19 @@ def match_wish(db, wish_id):
     out += ["    none yet - no nearby dealer stocks these brands in this price range"] if not products else []
 
     members = [w["buyer"]] + [m["buyer"] for m in matches]
-    for b in find_bundles(db, members, w["category"], search_areas):
-        out.append("")
-        out.append(f"  5) BUNDLE IDEA: {', '.join(sorted(b['buyers']))} also want a {b['other']}. "
-                   f"{', '.join(sorted(b['dealers'])[:3])} stock both - ask for a combined price.")
+    bundles = sorted(find_bundles(db, members, w["category"], search_areas), key=lambda b: -len(b["buyers"]))
+    out += ["", f"  5) BUNDLE IDEAS (group members who also want something else from the same shops):"] if bundles else []
+    for b in bundles:
+        out.append(f"    - {', '.join(sorted(b['buyers']))} also want a {b['other']} -> "
+                   f"{', '.join(sorted(b['dealers'])[:3])} stock both; ask for a combined price")
 
     group_id = save_group(db, wish_id, label, [wish_id] + [m["wish"] for m in matches], price[0], price[1])
     out.append("")
     out.append(f"  Saved as {group_id} in wishes.rl")
-    return "\n".join(out) + "\n", {"step": label, "products": len(products)}
+    info = {"step": label, "products": len(products), "category": w["category"], "buyer": w["buyer"],
+            "size": len(matches) + 1, "best": products[0] if products else None,
+            "dealers": {p["dealer"] for p in products if not p["gaps"]}}
+    return "\n".join(out) + "\n", info
 
 
 # ------------------------------------------------------------------ command line
@@ -304,6 +308,31 @@ def wish_ids_from_args(db, args):
         return [r["id"] for r in q(db, "MATCH (:Buyer {name: $n})-[:WISHES]->(w:Wish) RETURN w.id AS id ORDER BY id",
                                    {"n": " ".join(args[1:])})]
     return args
+
+
+def overview_line(r):
+    if r["step"] is None:
+        return f"  {r['category']:<16} still waiting for enough buyers"
+    best = r["best"]
+    product = f"{best['product']} at {best['dealer']}, {price_note(best)}" if best else "no product nearby yet"
+    return f"  {r['category']:<16} group of {r['size']:<2} ({r['step']}) -> {product}"
+
+
+def buyer_overview(results):
+    """All of one buyer's wishes side by side, plus dealers that can serve several of them in one go."""
+    if not results:
+        return ""
+    buyer = results[0]["buyer"]
+    grouped = [r for r in results if r["step"]]
+    lines = ["", "=" * 60, f"{buyer.upper()}: {len(results)} wishes -> {len(grouped)} joined a group",
+             *[overview_line(r) for r in results]]
+    dealer_count = Counter(d for r in grouped for d in r["dealers"])
+    one_stop = [(d, n) for d, n in dealer_count.most_common(3) if n >= 2]
+    lines += ["", "  ONE-STOP DEALERS (meet all needs for several of these groups):"] if one_stop else []
+    for d, n in one_stop:
+        cats = [r["category"] for r in grouped if d in r["dealers"]]
+        lines.append(f"    - {d}: {n} wishes ({', '.join(cats)})")
+    return "\n".join(lines) + "\n"
 
 
 def summary(results):
@@ -322,8 +351,10 @@ def main():
     args = sys.argv[1:]
     pairs = [match_wish(db, i) for i in wish_ids_from_args(db, args)]
     db.close()
+    results = [r for _, r in pairs if r]
     report = "\n".join(text for text, _ in pairs)
-    report += summary([r for _, r in pairs if r]) if args[:1] == ["--all"] else ""
+    report += summary(results) if args[:1] == ["--all"] else ""
+    report += buyer_overview(results) if args[:1] == ["--buyer"] else ""
     print(report)
     with open("matcher_output.txt", "w") as f:
         f.write(report)

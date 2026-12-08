@@ -1,10 +1,10 @@
 Graph saved to wishes.rl
 Area       28
-Brand      30
-Buyer      306
-Category   8
+Brand      53
+Buyer      106
+Category   14
 City       2
-Dealer     26
-Product    205
-Wish       432
-Links      3455
+Dealer     45
+Product    355
+Wish       828
+Links      6496
