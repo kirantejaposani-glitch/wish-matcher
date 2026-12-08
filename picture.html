@@ -373,8 +373,9 @@ function go(n) {
 
 function drawGroupLinks(step) {
   gGroupLinks.innerHTML = "";
-  show(gGroupLinks, step !== null);
+  gGroupLinks.style.transition = "none"; gGroupLinks.style.opacity = 0;
   if (step === null) return;
+  requestAnimationFrame(() => { gGroupLinks.style.transition = "opacity .5s ease .85s"; gGroupLinks.style.opacity = 1; });
   const pos = id => step === 3 ? inCluster[id] : shrink(inCluster[id]);
   ravi.forEach(r => r.members.filter(m => m.id !== r.id).forEach(m => {
     const a = pos(r.id), b = pos(m.id);
